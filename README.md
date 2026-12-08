@@ -6,7 +6,32 @@ Sada simulates a messaging app: you can chat with contacts, reply to or react to
 
 > **Status:** educational / demo project. Messages are stored locally in your browser only.
 
+**Live demo:** https://rhiana-sakkour.github.io/sada-app/sada/ (available once GitHub Pages is enabled, see [Deployment](#deployment))
+
 ---
+
+## Repository layout
+
+This repository contains two versions of the same app. They behave identically.
+
+```
+sada-app/
+├── Sada.html        # Original version: HTML, CSS and JavaScript in a single file
+├── sada/            # Refactored version: the same app split into separate files
+│   ├── index.html   #   Page structure: sidebar, chat room and modal dialogs
+│   ├── style.css    #   Theming (CSS variables), layout, RTL/LTR rules, responsive styles
+│   └── script.js    #   State, rendering, chat actions, smart replies, settings
+├── .gitignore
+├── LICENSE
+└── README.md
+```
+
+| Version        | Entry point      | When to use it                                             |
+| -------------- | ---------------- | ---------------------------------------------------------- |
+| Single file    | `Sada.html`      | Quick sharing: one file you can send or open anywhere      |
+| Separated files | `sada/index.html` | Development: easier to read, edit and maintain            |
+
+`Sada.html` is kept as the original reference. New work should go into the `sada/` folder.
 
 ## Features
 
@@ -27,36 +52,31 @@ No installation is required.
 
 **Option 1: open the file**
 
-Download or clone the repository and open `index.html` in a modern browser.
+Clone or download the repository, then open `sada/index.html` (or `Sada.html`) in a modern browser.
 
-**Option 2: serve it locally** (recommended for development)
+**Option 2: serve it locally**
 
 ```bash
-git clone https://github.com/<your-username>/sada.git
-cd sada
+git clone https://github.com/Rhiana-sakkour/sada-app.git
+cd sada-app/sada
 
 # any static server works, for example:
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-**Option 3: GitHub Pages**
+## Deployment
 
-1. Push the repository to GitHub.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, select the `main` branch and the `/ (root)` folder.
-4. Your app will be available at `https://<your-username>.github.io/sada/`.
+The app is static, so it can be hosted on GitHub Pages:
 
-## Project structure
+1. Open the repository on GitHub and go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the `main` branch and the `/ (root)` folder, then save.
+4. After a minute or so the app is available at:
+   - Refactored version: `https://rhiana-sakkour.github.io/sada-app/sada/`
+   - Single-file version: `https://rhiana-sakkour.github.io/sada-app/Sada.html`
 
-```
-sada/
-├── index.html    # Page structure: sidebar, chat room and modal dialogs
-├── style.css     # Theming (CSS variables), layout, RTL/LTR rules, responsive styles
-├── script.js     # State, rendering, chat actions, smart replies, settings
-├── LICENSE
-└── README.md
-```
+The repository root has no `index.html`, so the bare root address will not show the app. Use one of the two links above.
 
 ## How it works
 
@@ -72,6 +92,8 @@ All data lives in `localStorage` under four keys:
 | `theme`   | `light` or `dark` (absent means follow the system) |
 
 On first launch the app seeds three sample chats. Clearing the site data in your browser resets everything.
+
+Both versions use the same keys. Because `localStorage` is scoped per origin and path, opening them from different addresses gives each its own separate data.
 
 ### Internationalization
 
@@ -114,6 +136,7 @@ Older browsers without these features will not render the app correctly.
 - `localStorage` is limited to roughly 5 MB; many large images will eventually fill it. Images are downscaled to reduce this.
 - There is no real networking, so messages are never sent to other people.
 - The script uses global variables and `var`, which keeps it dependency-free but would be worth refactoring into ES modules for a larger codebase.
+- The two versions are maintained by hand, so a change in one is not applied to the other automatically.
 
 ## Ideas for future work
 
@@ -144,6 +167,11 @@ Released under the [MIT License](LICENSE).
 
 **صدى** تطبيق محادثة خفيف يعمل بالكامل داخل المتصفح باستخدام HTML وCSS وJavaScript فقط، دون أي مكتبات أو خادم. يدعم الواجهة العربية (من اليمين لليسار) والإنجليزية، والوضعين الفاتح والداكن، والرد على الرسائل والتفاعل معها وتعديلها وحذفها، وإرسال الصور، وإضافة جهات اتصال، مع ردود تلقائية بسيطة تعتمد على قواعد نصية.
 
-**للتشغيل:** افتح الملف `index.html` في المتصفح، أو شغّل خادماً محلياً بالأمر `python3 -m http.server 8000`.
+**بنية المستودع:** يحتوي على نسختين متطابقتين في السلوك:
+
+- `Sada.html`: النسخة الأصلية في ملف واحد.
+- مجلد `sada/`: النسخة المقسّمة إلى `index.html` و`style.css` و`script.js`.
+
+**للتشغيل:** افتح `sada/index.html` في المتصفح، أو شغّل خادماً محلياً من داخل المجلد `sada` بالأمر `python3 -m http.server 8000`.
 
 **ملاحظة:** تُحفظ البيانات في `localStorage` داخل متصفحك فقط، ولا تُرسل إلى أي جهة.
