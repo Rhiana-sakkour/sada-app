@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>صدى</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="app" id="app">
+    <aside class="side">
+      <div class="top">
+        <button class="av sm" id="me" data-a="profile"></button>
+        <div class="tt">
+          <h1 data-i="app"></h1><small id="myname"></small>
+        </div>
+        <button class="ic" id="addb" data-a="addContact">➕</button>
+        <button class="ic" id="setb" data-a="settings">⚙️</button>
+        <button class="ic" id="theme" data-a="theme">🌓</button>
+      </div>
+      <input class="search" id="q" data-p="search">
+      <div id="list"></div>
+    </aside>
+    <main class="chat">
+      <div class="empty"><big>💬</big><span data-i="empty"></span></div>
+      <section class="room">
+        <header class="head">
+          <button class="ic back" id="back" data-a="back">➜</button>
+          <div class="av" id="hav"></div>
+          <div class="mid"><b id="hname"></b><span id="hstat"></span></div>
+        </header>
+        <div id="msgs"></div>
+        <div class="compose">
+          <div class="rbar" id="rbar"><span id="rtxt"></span><button class="ic" id="rx" data-a="cancel">✕</button></div>
+          <div class="emo" id="emo"></div>
+          <div class="typing-area">
+            <button class="ic" id="eb" data-a="emoji">😊</button>
+            <button class="ic" id="ab" data-a="attach">📎</button>
+            <input type="file" id="file" accept="image/*" hidden>
+            <textarea id="inp" rows="1" dir="auto" data-p="type"></textarea>
+            <button class="send" id="send" data-a="send">➤</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="ov" id="mset">
+    <div class="card" role="dialog">
+      <h2 data-i="settings"></h2>
+      <label data-i="language"></label>
+      <div class="seg" id="slang"><button data-v="ar">العربية</button><button data-v="en">English</button></div>
+      <label data-i="theme"></label>
+      <div class="seg" id="sth"><button data-v="light" data-i="light"></button><button data-v="dark"
+          data-i="dark"></button></div>
+      <div class="acts"><button class="btn" data-close data-i="close"></button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="mprof">
+    <div class="card" role="dialog">
+      <h2 data-i="profile"></h2>
+      <div class="pbox">
+        <div class="av pav" id="pav"></div>
+        <button class="btn alt" id="pph" data-i="photo"></button>
+        <input type="file" id="pfile" accept="image/*" hidden>
+      </div>
+      <label data-i="username"></label><input type="text" id="pname" maxlength="24" dir="auto">
+      <label data-i="bio"></label><textarea id="pbio" rows="3" maxlength="140" dir="auto"></textarea>
+      <div class="acts"><button class="btn alt" data-close data-i="cancel"></button><button class="btn" id="psave"
+          data-i="save"></button></div>
+    </div>
+  </div>
+
+  <div class="ov" id="madd">
+    <div class="card" role="dialog">
+      <h2 data-i="addContact"></h2>
+      <label data-i="cname"></label><input type="text" id="cname" maxlength="24" dir="auto">
+      <div class="err" id="cerr"></div>
+      <div class="acts"><button class="btn alt" data-close data-i="cancel"></button><button class="btn" id="cadd"
+          data-i="add"></button></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
